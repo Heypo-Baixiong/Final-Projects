@@ -1,39 +1,26 @@
-# Reporting Artifacts in U.S. Storm Events Records, 1996–2024
+# Counting U.S. Weather Reports, 1996–2024
 
-[Open revision 3 notebook](Extreme_Weather_Final%20Project.ipynb).
+In 2006, NOAA recorded 56,400 local weather reports in 20,103 episodes. In 2007 it recorded 59,011 reports in 10,175 episodes. This project uses 1,708,370 Storm Events records to examine how the counting unit and the 2010 hail warning criterion affect trends in the archive. [Read the executed notebook](Extreme_Weather_Final%20Project.ipynb).
 
-This revision focuses on the effect of reporting rules, counting units and model specification on NOAA Storm Events trends. The original main and weather-methodology-revision branches are unchanged.
+## What changes when the records are counted differently?
 
-## Execution status
+| Comparison | Result |
+| --- | --- |
+| Reports and episodes, 2007–2024 | The fitted annual change is +272 local reports and −41 recorded episodes. |
+| Diameter of reported land hail, 1996–2024 | The full record declines by 150 reports per year. Reports of hail at least one inch across rise by 77 per year. Both counts use the same NOAA event type. |
+| May–June share, 1996–2010 versus 2011–2024 | The decline is 2.94 percentage points using all reports and 1.34 points with the common land-hail cutoff. Giving each hazard group its early-period weight in every year still yields a decline of 1.59 points. |
+| May–June share, 2011–2017 versus 2018–2024 | The common-cutoff aggregate falls by 0.62 points. Within the large-hail reports alone, the May–June share rises by 2.22 points. |
 
-**The notebook has been rewritten but has not been fully executed on the source files.** The repository did not contain the source data cache, and the editing environment could not download the NOAA archives. All inherited cell outputs were cleared. Do not interpret the new code as evidence that the new record-level tests have already run.
+The SST comparison pairs March–May Gulf temperatures with reports of hail at least one inch across in the five states bordering the Gulf. After removing a linear trend from each series, the correlation is 0.46 for reports and 0.62 for episodes over 14 springs (2011–2024). In the original 29-year comparison of all reports with a much wider annual SST index, the raw correlation is 0.289. Allowing for a year trend and the 2007 reporting shift gives −0.597. Adding a second level change at 2014, a date suggested by the SST plot, gives −0.346.
 
-Independent checks using annual counts and rounded SST values printed in the previous revision reproduce the following broad-box partial correlations (approximate because SST was rounded to 0.001 °C):
+The notebook also compares drought reports with distinct forecast-zone months, maps report counts per unit land area, and documents how often the property and crop damage fields contain a numeric entry. The annual totals include every location in the archive. The maps use the contiguous states and DC. [Annual series](results/annual_series.csv) · [Seasonal comparisons](results/may_june_comparisons.csv) · [State counts and densities](results/state_report_density.csv).
 
-| Specification | r | HAC p (lag 2) |
-|---|---:|---:|
-| Raw | 0.289 | 0.267 |
-| Linear year trend | -0.638 | 0.0019 |
-| Year + 2007 shift | -0.598 | 0.0007 |
-| Year + 2014 shift (post hoc) | -0.351 | 0.081 |
-| Year + both shifts (post hoc) | -0.347 | 0.064 |
+## Run the notebook
 
-The sign reversal persists when accounting for 2007 alone, but the estimate weakens when the exploratory 2014 indicator is included. This is specification sensitivity, not a physical negative SST effect.
+Use Python 3.11 or later and run the cells in order from the repository directory. The following installs the Python dependencies.
 
-The previous saved drought tables also reproduce OLS slopes of 106.48 reports/year and 102.86 distinct zone-months/year. Across those tables, 76,816 zone-months remain from 78,100 reports (1.64% reduction). Zone-months are not drought onsets.
+```sh
+python -m pip install jupyterlab numpy pandas xarray netCDF4 matplotlib geopandas
+```
 
-## Changes
-
-- Same-event-type land hail before and after applying the one-inch criterion; known-size-only baseline and 2010 segmented models.
-- May–June shares for raw, standardized and no-hail samples, four period splits including two periods entirely after 2010, and category contributions that reconcile to the total.
-- Separate heat and drought series, with drought zone-months used in the analysis.
-- Report volume and area-normalized report density for county/zone-coded CONUS records.
-- Broad SST models with 2007 and exploratory 2014 shifts; a separate March–May Gulf SST and fixed-size land-hail comparison.
-- Regional SST map, standardized single-axis time series, reporting break markers and damage-field quality diagnostics instead of decadal loss estimates.
-- Removed simultaneous intervals, circular bootstrap and multiple-testing machinery; retained simple descriptive OLS and approximate HAC intervals for trend and SST models.
-
-## Run
-
-Use a Python 3 Jupyter environment with numpy, pandas, xarray, netCDF4 (or another compatible NetCDF backend), statsmodels, matplotlib and geopandas. Run all cells from the top. Existing Storm Events files, ERSSTv5 and state GeoJSON can be placed in the data directory as specified in the notebook, or downloaded from the cited public sources. The notebook writes a file manifest and CSV tables to results_v3/ and figures to figures_v3/.
-
-The exact land-hail comparison, corrected H2, revised Gulf/hail analysis and geographic outputs remain pending until the source data are available. Check the same-sample hail estimates before using the rounded -150 to +80 comparison in new application materials. Do not use the old mixed land/marine baseline as the exact like-for-like estimate.
+The notebook uses the dated NOAA files listed in the input manifest. It reads the annual Storm Events files from `data/storm_events/` and the ERSSTv5 monthly file, Census geography and Natural Earth coastlines from `data/`. It downloads missing inputs, writes tables to `results/` and saves seven figures to `figures/`. The manifest records the download URLs and SHA-256 hashes used for the displayed results. The ERSSTv5 monthly archive can gain new months. The notebook flags changed files and uses only 1991–2024 SST values. [Input manifest](sources.csv).
