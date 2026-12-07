@@ -1,0 +1,13 @@
+region,unit,controls,n,df,r,p_two_sided
+Contiguous states and DC,reports,Year only,14,11,0.49426045355102377,0.08600312568903076
+Contiguous states and DC,reports,Year + DJF Niño3.4,14,10,0.4965298841526998,0.10058170189824928
+Contiguous states and DC,reports,Year + MAM Niño3.4,14,10,0.5082274588006941,0.09158802746438782
+Contiguous states and DC,episodes,Year only,14,11,0.5122839092896918,0.07347409663442155
+Contiguous states and DC,episodes,Year + DJF Niño3.4,14,10,0.5143557977036505,0.0871001204402688
+Contiguous states and DC,episodes,Year + MAM Niño3.4,14,10,0.534512833955941,0.07339421667677663
+Five Gulf states,reports,Year only,14,11,0.461113507140964,0.11275046984970119
+Five Gulf states,reports,Year + DJF Niño3.4,14,10,0.46101431110713303,0.1314434627485838
+Five Gulf states,reports,Year + MAM Niño3.4,14,10,0.43767000019092567,0.15475354697220334
+Five Gulf states,episodes,Year only,14,11,0.6208718671041153,0.023540264758047453
+Five Gulf states,episodes,Year + DJF Niño3.4,14,10,0.6477352828821515,0.022755993807121223
+Five Gulf states,episodes,Year + MAM Niño3.4,14,10,0.6116366398191551,0.03456480223185269
