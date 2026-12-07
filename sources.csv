@@ -28,7 +28,7 @@ storm_events/StormEvents_details-ftp_v1.0_d2021_c20260323.csv.gz,https://www.nce
 storm_events/StormEvents_details-ftp_v1.0_d2022_c20260625.csv.gz,https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2022_c20260625.csv.gz,7d6b79d0049a6edec96b061738289daddba90be26fc9afe7b0a6fd617f21452e
 storm_events/StormEvents_details-ftp_v1.0_d2023_c20260323.csv.gz,https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2023_c20260323.csv.gz,713784bed40d9e5a95b1d6240a654f865f3ef97703713105c7b35437270da134
 storm_events/StormEvents_details-ftp_v1.0_d2024_c20260728.csv.gz,https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/StormEvents_details-ftp_v1.0_d2024_c20260728.csv.gz,2070b83eccab041b36360ab73645b9a249c3eefc5b92b5b3fc0cbba4d9fcc09c
-sst.mnmean.nc,https://downloads.psl.noaa.gov/Datasets/noaa.ersst.v5/sst.mnmean.nc,952fad739abab3e3c33c955b168f298b9884d2fe48ab259ebf19ac531d8d8386
+sst.mnmean.nc,https://downloads.psl.noaa.gov/Datasets/noaa.ersst.v5/sst.mnmean.nc,1ec6ff9f7ec0d3ca07c2993724de9d3d9a68791ae280637816ae1c8423ca5574
 ne_110m_coastline.geojson,https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_110m_coastline.geojson,851f581ff5ffb844deed8ae1a9ce22e3c4bb3d74fa342cadb5d8e39b41ae7c3c
 cb_2024_us_state_20m.zip,https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip,7bc773d83c01b6df69b8aada9c2b5983d97f22f4551947cc5c00b87c663223ef
 2024_Gaz_counties_national.zip,https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_counties_national.zip,3c337402b5c6e8d5aa26b4278ccf4edc8989f2683765b3ffbf22296cdb2df3a0
