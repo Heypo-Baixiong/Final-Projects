@@ -1,22 +1,39 @@
-# U.S. Severe-Weather Reports, 1996–2024
+# Reporting Artifacts in U.S. Storm Events Records, 1996–2024
 
-[Open the notebook](Extreme_Weather_Final%20Project.ipynb).
+[Open revision 3 notebook](Extreme_Weather_Final%20Project.ipynb).
 
-This project examines NOAA Storm Events reports alongside sea-surface temperature. Its main finding is that measurement choices can change the sign of a result: holding hail size at ≥1 inch reverses the count trend, while detrending reverses the SST correlation.
+This revision focuses on the effect of reporting rules, counting units and model specification on NOAA Storm Events trends. The original main and weather-methodology-revision branches are unchanged.
 
-## Findings
+## Execution status
 
-- **H1 is sensitive to the 2007 transition.** The unadjusted slope is 777 reports/year (95% HAC interval 567 to 987). Adding a 2007 level shift gives 396/year (−88 to 880); the shift is 7,812 reports (−428 to 16,052). Later counts are higher, but the record cannot distinguish gradual growth from a reporting-regime jump. NCEI documents a database migration in October 2006.
-- **H2 as stated is not supported.** The May–June share falls by 2.94 percentage points (three-year-block 95% interval −4.72 to −1.18). Comparing only 2007–2015 with 2016–2024 gives a similar decline of 2.94 points (−5.10 to −0.81), so the decline persists within the post-migration sample. The July–August increase is less certain.
-- **H3 lacks a stable positive association.** Raw r=0.289, detrended r=−0.636, and first-difference r=−0.269. Nine seasonal Gulf comparisons and the post hoc 2014-shift diagnostic appear in the appendix.
-- **Recorded damages are not national loss totals.** The 2022 sum is $21.82 billion, less than one-fifth of NCEI's $112.9 billion estimate for Ian alone, in the same year's dollars. Damage-field fill rates change across coding regimes and do not measure comparable completeness.
+**The notebook has been rewritten but has not been fully executed on the source files.** The repository did not contain the source data cache, and the editing environment could not download the NOAA archives. All inherited cell outputs were cleared. Do not interpret the new code as evidence that the new record-level tests have already run.
 
-## Data and methods
+Independent checks using annual counts and rounded SST values printed in the previous revision reproduce the following broad-box partial correlations (approximate because SST was rounded to 0.001 °C):
 
-The notebook uses [Storm Events bulk files](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/), [ERSSTv5](https://psl.noaa.gov/data/gridded/data.noaa.ersst.v5.html), and [state boundaries](https://github.com/PublicaMundi/MappingAPI). Sources for reporting rules and external benchmarks are linked alongside the analysis. Annual totals retain all database locations; the map shows CONUS, and the exploratory Gulf checks use CONUS land reports.
+| Specification | r | HAC p (lag 2) |
+|---|---:|---:|
+| Raw | 0.289 | 0.267 |
+| Linear year trend | -0.638 | 0.0019 |
+| Year + 2007 shift | -0.598 | 0.0007 |
+| Year + 2014 shift (post hoc) | -0.351 | 0.081 |
+| Year + both shifts (post hoc) | -0.347 | 0.064 |
 
-Methods include report/episode audits, a 2007 level-shift model, a 2010 hail level-and-slope model, HAC uncertainty, and annual-profile block bootstraps. These are descriptive associations, not causal estimates.
+The sign reversal persists when accounting for 2007 alone, but the estimate weakens when the exploratory 2014 indicator is included. This is specification sensitivity, not a physical negative SST effect.
 
-## Running the notebook
+The previous saved drought tables also reproduce OLS slopes of 106.48 reports/year and 102.86 distinct zone-months/year. Across those tables, 76,816 zone-months remain from 78,100 reports (1.64% reduction). Zone-months are not drought onsets.
 
-Run cells in order with NumPy, Pandas, SciPy, statsmodels, Xarray, netCDF4, Matplotlib, matplotlib-inline, Seaborn, GeoPandas, and PyProj installed. Inputs are downloaded and cached in `data/`; the seven figures are saved in `figures/` and embedded in the notebook. NOAA may revise historical files, so exact results depend on the cached versions.
+## Changes
+
+- Same-event-type land hail before and after applying the one-inch criterion; known-size-only baseline and 2010 segmented models.
+- May–June shares for raw, standardized and no-hail samples, four period splits including two periods entirely after 2010, and category contributions that reconcile to the total.
+- Separate heat and drought series, with drought zone-months used in the analysis.
+- Report volume and area-normalized report density for county/zone-coded CONUS records.
+- Broad SST models with 2007 and exploratory 2014 shifts; a separate March–May Gulf SST and fixed-size land-hail comparison.
+- Regional SST map, standardized single-axis time series, reporting break markers and damage-field quality diagnostics instead of decadal loss estimates.
+- Removed simultaneous intervals, circular bootstrap and multiple-testing machinery; retained simple descriptive OLS and approximate HAC intervals for trend and SST models.
+
+## Run
+
+Use a Python 3 Jupyter environment with numpy, pandas, xarray, netCDF4 (or another compatible NetCDF backend), statsmodels, matplotlib and geopandas. Run all cells from the top. Existing Storm Events files, ERSSTv5 and state GeoJSON can be placed in the data directory as specified in the notebook, or downloaded from the cited public sources. The notebook writes a file manifest and CSV tables to results_v3/ and figures to figures_v3/.
+
+The exact land-hail comparison, corrected H2, revised Gulf/hail analysis and geographic outputs remain pending until the source data are available. Check the same-sample hail estimates before using the rounded -150 to +80 comparison in new application materials. Do not use the old mixed land/marine baseline as the exact like-for-like estimate.
